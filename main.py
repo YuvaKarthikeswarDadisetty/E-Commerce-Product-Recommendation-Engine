@@ -1,29 +1,30 @@
 # main.py
 
-from data.products import get_product_list
-from data.users import get_user_data
+from src.data_store import DataStore
 
 
 def main():
     print("🚀 E-Commerce Recommendation Engine Started\n")
 
-    products = get_product_list()
-    users = get_user_data()
+    # Initialize Data Store
+    store = DataStore()
 
-    # ---------------- DISPLAY PRODUCTS ----------------
-    print("📦 Available Products:\n")
-    for product in products:
-        print(product)
+    # Display stored data
+    store.display_data()
 
-    # ---------------- DISPLAY USERS ----------------
-    print("\n👤 User Data:\n")
-    for user in users:
-        print(f"User ID: {user.uid} | Name: {user.name}")
-        print(f"  Purchases: {user.purchases}")
-        print(f"  Searches: {user.searches}")
-        print(f"  Cart: {user.cart}")
-        print(f"  Ratings: {user.ratings}")
-        print("-" * 40)
+    # ---------------- TEST LOOKUPS ----------------
+    print("\n🔍 Testing Fast Lookup:\n")
+
+    product = store.get_product(1)
+    print(f"Product ID 1 → {product}")
+
+    user = store.get_user(101)
+    print(f"User ID 101 → {user.name}")
+
+    print("\n📂 Electronics Products:")
+    electronics = store.get_products_by_category("Electronics")
+    for p in electronics:
+        print(p)
 
 
 if __name__ == "__main__":
