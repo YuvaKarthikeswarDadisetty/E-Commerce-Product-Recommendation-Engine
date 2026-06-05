@@ -45,11 +45,27 @@ class Recommender:
 
         return scores
 
-    # ---------------- DEBUG DISPLAY ----------------
-    def display_scores(self, user_id):
+    # ---------------- SORT & RANK ----------------
+    def rank_products(self, user_id):
         scores = self.generate_scores(user_id)
-        print(f"\n📊 Similarity Scores for User {user_id}:\n")
+
+        # Convert dictionary → list of tuples
+        scored_list = []
 
         for pid, score in scores.items():
             product = self.store.get_product(pid)
-            print(f"{product.name} → Score: {score:.2f}")
+            scored_list.append((product, score))
+
+        # Sort by score (descending)
+        scored_list.sort(key=lambda x: x[1], reverse=True)
+
+        return scored_list
+
+    # ---------------- DISPLAY RANKED PRODUCTS ----------------
+    def display_ranked_products(self, user_id):
+        ranked_products = self.rank_products(user_id)
+
+        print(f"\n🏆 Ranked Recommendations for User {user_id}:\n")
+
+        for rank, (product, score) in enumerate(ranked_products, start=1):
+            print(f"{rank}. {product.name} | {product.category} | Score: {score:.2f}")
