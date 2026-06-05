@@ -1,6 +1,7 @@
 # main.py
 
 from src.data_store import DataStore
+from src.recommender import Recommender
 
 
 def main():
@@ -9,22 +10,16 @@ def main():
     # Initialize Data Store
     store = DataStore()
 
-    # Display stored data
-    store.display_data()
+    # Initialize Recommender
+    recommender = Recommender(store)
 
-    # ---------------- TEST LOOKUPS ----------------
-    print("\n🔍 Testing Fast Lookup:\n")
+    # Select user
+    user_id = 101
 
-    product = store.get_product(1)
-    print(f"Product ID 1 → {product}")
+    print(f"👤 Generating recommendations for User {user_id}\n")
 
-    user = store.get_user(101)
-    print(f"User ID 101 → {user.name}")
-
-    print("\n📂 Electronics Products:")
-    electronics = store.get_products_by_category("Electronics")
-    for p in electronics:
-        print(p)
+    # Display similarity scores
+    recommender.display_scores(user_id)
 
 
 if __name__ == "__main__":
