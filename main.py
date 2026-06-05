@@ -16,10 +16,10 @@ def main():
     # Select user
     user_id = 101
 
-    print(f"👤 Generating ranked recommendations for User {user_id}\n")
+    print(f"👤 Generating TOP-N recommendations for User {user_id}\n")
 
-    # Display ranked recommendations
-    recommender.display_ranked_products(user_id)
+    # Display Top N recommendations
+    recommender.display_top_n(user_id, n=5)
 
 
 if __name__ == "__main__":

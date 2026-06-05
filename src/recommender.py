@@ -1,5 +1,8 @@
 # src/recommender.py
 
+import heapq
+
+
 class Recommender:
     def __init__(self, data_store):
         self.store = data_store
@@ -29,43 +32,37 @@ class Recommender:
 
         return score
 
-    # ---------------- GENERATE SCORES ----------------
-    def generate_scores(self, user_id):
+    # ---------------- TOP-N USING HEAP ----------------
+    def get_top_n_recommendations(self, user_id, n=5):
         user = self.store.get_user(user_id)
-        scores = {}
+
+        heap = []  # min-heap
 
         for pid, product in self.store.product_map.items():
 
-            # Skip already purchased products
+            # Skip purchased products
             if pid in user.purchases:
                 continue
 
             score = self.calculate_score(user, product)
-            scores[pid] = score
 
-        return scores
+            # Push into heap
+            heapq.heappush(heap, (score, product))
 
-    # ---------------- SORT & RANK ----------------
-    def rank_products(self, user_id):
-        scores = self.generate_scores(user_id)
+            # Maintain heap size = n
+            if len(heap) > n:
+                heapq.heappop(heap)
 
-        # Convert dictionary → list of tuples
-        scored_list = []
+        # Convert heap → sorted list (highest first)
+        result = sorted(heap, key=lambda x: x[0], reverse=True)
 
-        for pid, score in scores.items():
-            product = self.store.get_product(pid)
-            scored_list.append((product, score))
+        return result
 
-        # Sort by score (descending)
-        scored_list.sort(key=lambda x: x[1], reverse=True)
+    # ---------------- DISPLAY ----------------
+    def display_top_n(self, user_id, n=5):
+        recommendations = self.get_top_n_recommendations(user_id, n)
 
-        return scored_list
+        print(f"\n🔥 Top {n} Recommendations for User {user_id}:\n")
 
-    # ---------------- DISPLAY RANKED PRODUCTS ----------------
-    def display_ranked_products(self, user_id):
-        ranked_products = self.rank_products(user_id)
-
-        print(f"\n🏆 Ranked Recommendations for User {user_id}:\n")
-
-        for rank, (product, score) in enumerate(ranked_products, start=1):
+        for rank, (score, product) in enumerate(recommendations, start=1):
             print(f"{rank}. {product.name} | {product.category} | Score: {score:.2f}")
