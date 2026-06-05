@@ -16,10 +16,8 @@ def main():
     # Select user
     user_id = 101
 
-    print(f"👤 Generating TOP-N recommendations for User {user_id}\n")
-
-    # Display Top N recommendations
-    recommender.display_top_n(user_id, n=5)
+    # Display full recommendation system
+    recommender.display_full_recommendations(user_id)
 
 
 if __name__ == "__main__":
