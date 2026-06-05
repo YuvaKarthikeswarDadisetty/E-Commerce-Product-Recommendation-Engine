@@ -1,1 +1,3 @@
-# No external libraries required for Phase 1
+flask
+pandas
+scikit-learn
