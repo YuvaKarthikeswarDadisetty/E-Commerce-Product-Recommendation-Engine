@@ -1,0 +1,25 @@
+E-COMMERCE RECOMMENDATION REPORT
+==================================================
+User: Rahul
+User ID: 101
+Generated On: 2026-06-05 14:41:20.412549
+
+TOP RECOMMENDED PRODUCTS
+--------------------------------------------------
+1. Samsung Galaxy S21 | Electronics | Score: 21.60
+2. Sony Headphones | Electronics | Score: 21.60
+3. OnePlus 11 | Electronics | Score: 21.50
+4. Dell Laptop | Electronics | Score: 21.40
+5. HP Laptop | Electronics | Score: 21.30
+
+RECOMMENDED CATEGORIES
+--------------------------------------------------
+Electronics (Interest Score: 13)
+Fashion (Interest Score: 0)
+Home (Interest Score: 0)
+
+SIMILAR PRODUCTS
+--------------------------------------------------
+1. Sony Headphones | Electronics | Similarity: 10.00
+2. OnePlus 11 | Electronics | Similarity: 9.90
+3. Dell Laptop | Electronics | Similarity: 9.80
