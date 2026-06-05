@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Recommendation System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>🛒 Product Recommendation</h1>
+
+    <div class="input-section">
+        <input type="number" id="userId" placeholder="Enter User ID" value="101">
+        <button onclick="getRecommendations()">Get Recommendations</button>
+    </div>
+
+    <ul id="results"></ul>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
